@@ -262,6 +262,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/BotInstance"
 
+  /bots/restart-schedule:
+    get:
+      operationId: getBotRestartSchedule
+      tags: [bots]
+      summary: Get auto-restart schedule info
+      responses:
+        "200":
+          description: Restart schedule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RestartSchedule"
+
   /bots/stats/summary:
     get:
       operationId: getBotStats
@@ -665,6 +678,16 @@ components:
           items:
             $ref: "#/components/schemas/User"
       required: [totalUsers, totalBots, runningBots, totalPackages, activeSubscriptions, monthlyRevenue, recentUsers]
+
+    RestartSchedule:
+      type: object
+      properties:
+        nextRestart:
+          type: string
+          format: date-time
+        intervalHours:
+          type: integer
+      required: [nextRestart, intervalHours]
 
     SuccessResponse:
       type: object

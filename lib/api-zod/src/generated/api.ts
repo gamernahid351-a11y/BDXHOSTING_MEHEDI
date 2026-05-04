@@ -230,6 +230,14 @@ export const StopBotResponse = zod.object({
 });
 
 /**
+ * @summary Get auto-restart schedule info
+ */
+export const GetBotRestartScheduleResponse = zod.object({
+  nextRestart: zod.coerce.date(),
+  intervalHours: zod.number(),
+});
+
+/**
  * @summary Get bot instance stats summary
  */
 export const GetBotStatsResponse = zod.object({

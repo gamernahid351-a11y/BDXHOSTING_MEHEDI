@@ -173,6 +173,11 @@ export interface AdminStats {
   recentUsers: User[];
 }
 
+export interface RestartSchedule {
+  nextRestart: string;
+  intervalHours: number;
+}
+
 export interface SuccessResponse {
   success: boolean;
   message?: string;

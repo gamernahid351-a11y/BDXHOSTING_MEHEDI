@@ -12,8 +12,16 @@ import {
   StopBotParams,
   ListBotsQueryParams,
 } from "@workspace/api-zod";
+import { getNextRestartTime, getIntervalHours } from "../lib/scheduler";
 
 const router = Router();
+
+router.get("/bots/restart-schedule", (_req, res) => {
+  res.json({
+    nextRestart: getNextRestartTime().toISOString(),
+    intervalHours: getIntervalHours(),
+  });
+});
 
 router.get("/bots/stats/summary", async (req, res) => {
   const bots = await db.select().from(botsTable);

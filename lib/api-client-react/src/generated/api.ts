@@ -26,6 +26,7 @@ import type {
   HealthStatus,
   ListBotsParams,
   Package,
+  RestartSchedule,
   Settings,
   SuccessResponse,
   UpdateBotBody,
@@ -1131,6 +1132,81 @@ export const useStopBot = <
 > => {
   return useMutation(getStopBotMutationOptions(options));
 };
+
+/**
+ * @summary Get auto-restart schedule info
+ */
+export const getGetBotRestartScheduleUrl = () => {
+  return `/api/bots/restart-schedule`;
+};
+
+export const getBotRestartSchedule = async (
+  options?: RequestInit,
+): Promise<RestartSchedule> => {
+  return customFetch<RestartSchedule>(getGetBotRestartScheduleUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetBotRestartScheduleQueryKey = () => {
+  return [`/api/bots/restart-schedule`] as const;
+};
+
+export const getGetBotRestartScheduleQueryOptions = <
+  TData = Awaited<ReturnType<typeof getBotRestartSchedule>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getBotRestartSchedule>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetBotRestartScheduleQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getBotRestartSchedule>>
+  > = ({ signal }) => getBotRestartSchedule({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getBotRestartSchedule>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetBotRestartScheduleQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getBotRestartSchedule>>
+>;
+export type GetBotRestartScheduleQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get auto-restart schedule info
+ */
+
+export function useGetBotRestartSchedule<
+  TData = Awaited<ReturnType<typeof getBotRestartSchedule>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getBotRestartSchedule>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetBotRestartScheduleQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
 
 /**
  * @summary Get bot instance stats summary

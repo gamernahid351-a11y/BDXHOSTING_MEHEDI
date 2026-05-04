@@ -11,6 +11,7 @@ export const botsTable = pgTable("bots", {
   contactDm: text("contact_dm"),
   status: text("status", { enum: ["running", "stopped", "error"] }).notNull().default("stopped"),
   uptime: text("uptime"),
+  lastRestartAt: timestamp("last_restart_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
